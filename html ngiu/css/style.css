@@ -1,0 +1,276 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,
+body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#000;
+    font-family:"Poppins",sans-serif;
+}
+
+#scene{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    perspective:1800px;
+    transform-style:preserve-3d;
+}
+
+#overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    background:
+    radial-gradient(circle at center,
+    rgba(255,120,180,.08),
+    rgba(0,0,0,.88));
+
+}
+
+.word{
+
+    position:absolute;
+
+    color:#ff7db8;
+
+    font-weight:600;
+
+    white-space:nowrap;
+
+    user-select:none;
+
+    transform-style:preserve-3d;
+
+    text-shadow:
+
+    0 0 8px #ff6eb6,
+
+    0 0 18px #ff6eb6,
+
+    0 0 40px #ff3d97;
+
+    transition:
+    transform .3s,
+    opacity .3s,
+    text-shadow .3s;
+
+}
+
+.word:hover{
+
+    transform:scale(1.25);
+
+    text-shadow:
+
+    0 0 15px white,
+
+    0 0 30px #ff80c8,
+
+    0 0 60px #ff4ca2;
+
+}
+
+.heart{
+
+    position:absolute;
+
+    color:#ff4d9d;
+
+    font-size:26px;
+
+    text-shadow:
+
+    0 0 15px #ff4d9d,
+
+    0 0 35px #ff4d9d;
+
+}
+
+.photo{
+
+    position:absolute;
+
+    width:130px;
+
+    height:170px;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    border:3px solid rgba(255,255,255,.4);
+
+    box-shadow:
+
+    0 0 20px rgba(255,255,255,.3),
+
+    0 0 50px rgba(255,120,180,.35);
+
+    transition:.5s;
+
+}
+
+.photo img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+}
+
+.photo:hover{
+
+    transform:scale(1.15);
+
+    box-shadow:
+
+    0 0 30px white,
+
+    0 0 80px #ff6ab5;
+
+}
+
+#musicButton{
+
+    position:fixed;
+
+    right:25px;
+
+    bottom:25px;
+
+    width:62px;
+
+    height:62px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#ff4b9b;
+
+    color:white;
+
+    font-size:25px;
+
+    cursor:pointer;
+
+    z-index:9999;
+
+    box-shadow:
+
+    0 0 18px #ff4b9b,
+
+    0 0 40px #ff4b9b;
+
+}
+
+#loading{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#000;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+    z-index:99999;
+
+}
+
+.loader{
+
+    width:110px;
+
+    height:110px;
+
+    border-radius:50%;
+
+    border:5px solid rgba(255,255,255,.08);
+
+    border-top:5px solid #ff5cad;
+
+    animation:spin 1.1s linear infinite;
+
+}
+
+#loading p{
+
+    color:white;
+
+    margin-top:25px;
+
+    letter-spacing:4px;
+
+}
+
+@keyframes spin{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+.star{
+
+    position:absolute;
+
+    width:2px;
+
+    height:2px;
+
+    background:white;
+
+    border-radius:50%;
+
+    box-shadow:0 0 10px white;
+
+    animation:twinkle infinite alternate;
+
+}
+
+@keyframes twinkle{
+
+    from{
+
+        opacity:.2;
+
+        transform:scale(.5);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1.6);
+
+    }
+
+}
